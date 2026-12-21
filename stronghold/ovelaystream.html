@@ -197,8 +197,8 @@
           sbFetch('/rest/v1/tcg_user_collections?select=user_id,card_id,quantity,first_obtained_at&quantity=gt.0'),
           sbFetch('/rest/v1/tcg_users?select=id,username'),
           sbFetch('/rest/v1/tcg_live_spotlight?select=first_regal_name&id=eq.1'),
-          sbCount('/rest/v1/tcg_booster_openings?select=id'),
-          sbFetch('/rest/v1/tcg_booster_openings?select=user_id,opened_at&order=opened_at.desc&limit=1'),
+          sbCount('/rest/v1/tcg_booster_openings?select=id&kind=eq.booster&source=neq.lab'),
+          sbFetch('/rest/v1/tcg_booster_openings?select=user_id,opened_at&kind=eq.booster&source=neq.lab&order=opened_at.desc&limit=1'),
         ]);
       } catch (e) {
         console.error('Erreur de rafraîchissement du bandeau :', e);
